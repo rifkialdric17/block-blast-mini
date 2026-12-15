@@ -1,1 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Block Blast Mini</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="hud">
+      <div class="stat">
+        <span class="label">SKOR</span>
+        <span id="score" class="value">0</span>
+      </div>
+      <div class="stat">
+        <span class="label">TERBAIK</span>
+        <span id="best" class="value">0</span>
+      </div>
+      <div class="actions">
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Tema">🌙</button>
+        <button id="soundBtn" class="icon-btn" type="button" aria-label="Suara">🔊</button>
+        <button id="restartBtn" class="icon-btn" type="button" aria-label="Ulang">↻</button>
+      </div>
+    </header>
+    <div id="banner" class="banner" aria-live="polite"></div>
+    <section class="board-wrap">
+      <div id="board" class="board"></div>
+    </section>
+    <section id="tray" class="tray"></section>
+  </main>
+  <div id="gameOver" class="modal hidden">
+    <div class="modal-card">
+      <h2>Game Over</h2>
+      <p>Skor akhir: <strong id="finalScore">0</strong></p>
+      <p>Skor terbaik: <strong id="finalBest">0</strong></p>
+      <button id="playAgainBtn" class="primary-btn" type="button">Main Lagi</button>
+    </div>
+  </div>
+    <script src="script.js" ></script>
+  <script src="menu.js" defer></script>
+  <script src="level.js" defer></script>
+  <script src="assist.js" defer></script>
+  <script src="extras.js" defer></script>
+  <script src="ads.js" defer></script>
+  <script src="theme-home.js" defer></script>
+  <script src="lang.js" defer></script>
+  <script src="polish.js" defer></script>
+  <script src="juice.js" defer></script>
+  <script src="pro.js" defer></script>
+  <script src="fx-themes.js" defer></script>
+  <script src="styles-shop.js" defer></script>
+  <script src="fx-audio-shop.js" defer></script>
+  <script src="shop-preview.js" defer></script>
+  <script src="wallpaper-shop.js" defer></script>
+  <script src="title-shop.js" defer></script>
+  <script src="shop-icons.js" defer></script>
+  <script src="suite.js" defer></script>
+  <script src="lang-all.js" defer></script>
+</body>
 
+</body>
+</html>
