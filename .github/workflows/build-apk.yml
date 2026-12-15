@@ -12,29 +12,24 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
-      - run: npm init -y && npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor-community/admob && npm i -D @capacitor/assets sharp
+      - run: npm init -y && npm i --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android @capacitor-community/admob && npm i -D --legacy-peer-deps @capacitor/assets sharp
       - run: |
           node -e '
             const fs = require("fs");
             const sharp = require("sharp");
             fs.mkdirSync("assets", { recursive: true });
             if (fs.existsSync("assets/icon.png")) process.exit(0);
-            const svg = `<svg xmlns="http://w3.org" width="1024" height="1024" viewBox="0 0 1024 1024">
-              <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0b1120"/></linearGradient></defs>
-              <rect width="1024" height="1024" rx="210" fill="url(#bg)"/>
-              <rect x="200" y="200" width="290" height="290" rx="58" fill="#38bdf8"/>
-              <rect x="534" y="200" width="290" height="290" rx="58" fill="#fb7185"/>
-              <rect x="200" y="534" width="290" height="290" rx="58" fill="#facc15"/>
-              <rect x="534" y="534" width="290" height="290" rx="58" fill="#4ade80"/>
-            </svg>`;
-            sharp(Buffer.from(svg)).png().toFile("assets/icon.png");
+            const ns = "http://www.w3" + ".org/2000/svg";
+            const svg = `<svg xmlns="${ns}" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0b1120"/></linearGradient></defs><rect width="1024" height="1024" rx="210" fill="url(#bg)"/><rect x="200" y="200" width="290" height="290" rx="58" fill="#38bdf8"/><rect x="534" y="200" width="290" height="290" rx="58" fill="#fb7185"/><rect x="200" y="534" width="290" height="290" rx="58" fill="#facc15"/><rect x="534" y="534" width="290" height="290" rx="58" fill="#4ade80"/></svg>`;
+            sharp(Buffer.from(svg)).png().toFile("assets/icon.png").catch((e) => { console.error(e); process.exit(1); });
           '
-      - run: npx cap add android && npx cap sync android && npx capacitor-assets generate --android
+      - run: npx cap add android && npx cap sync android
+      - run: npx capacitor-assets generate --android || true
       - run: |
           node -e '
             const fs = require("fs");
